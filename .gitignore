@@ -1,0 +1,14 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.env
+.env.*
+
+models/
+data/raw
+data/interim/
+data/cleaned/
+
+*.pkl
+*.joblib
