@@ -8,9 +8,10 @@ df = load_all()
 
 x_train,x_test,y_train,y_test = split_data(df)
 
-model = get_model('decision_tree')
+model = get_model('random_forest')
 
 model = train(model,x_train,y_train)
 
 metrics = evaluate(model,x_test,y_test)
 print(metrics)
+print(model.oob_score_)

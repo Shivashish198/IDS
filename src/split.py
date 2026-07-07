@@ -8,3 +8,4 @@ def split_data(df:pd.DataFrame) :
     print('Splitting data...')
     x_train,x_test,y_train,y_test = train_test_split(x,y,stratify=y,random_state=config.RANDOM_STATE, test_size=config.TEST_SIZE)
     return x_train,x_test,y_train,y_test
+
