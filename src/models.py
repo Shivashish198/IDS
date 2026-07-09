@@ -2,6 +2,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import AdaBoostClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+from xgboost import XGBClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -23,3 +25,9 @@ def get_model(name: str):
     
     elif name == 'adaboost':
         return AdaBoostClassifier(random_state=config.RANDOM_STATE,n_estimators=100,learning_rate=1.0)
+
+    elif name == 'gradient_boost' :
+        return GradientBoostingClassifier(random_state=config.RANDOM_STATE)
+    
+    elif name == 'xgboost':
+        return XGBClassifier(random_state=config.RANDOM_STATE,n_estimators=100,max_depth=6,learning_rate=0.3,eval_metric="mlogloss",tree_method='hist')

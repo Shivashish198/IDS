@@ -1,14 +1,21 @@
 from loader import load_all
 from split import split_data
-from train import train
+from encode import encode_labels
+from train import train,save_encoder
 from evaluate import evaluate
 from models import get_model
 
 df = load_all()
 
 x_train,x_test,y_train,y_test = split_data(df)
+model_name = 'xgboost'
 
-model = get_model('adaboost')
+if model_name == 'xgboost':
+    y_train,encoder = encode_labels(y_train)
+    y_test = encoder.transform(y_test)
+    save_encoder(encoder)
+
+model = get_model(model_name)
 
 model = train(model,x_train,y_train)
 

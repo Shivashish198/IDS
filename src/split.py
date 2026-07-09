@@ -2,7 +2,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 import config
 
-def split_data(df:pd.DataFrame) :
+def split_data(df:pd.DataFrame,encode_labels=False) :
     x = df.drop(columns=[config.TARGET])
     y = df[config.TARGET]
     print('Splitting data...')
