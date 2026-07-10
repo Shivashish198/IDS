@@ -4,6 +4,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import AdaBoostClassifier
 from sklearn.ensemble import GradientBoostingClassifier
 from xgboost import XGBClassifier
+from catboost import CatBoostClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -30,4 +31,7 @@ def get_model(name: str):
         return GradientBoostingClassifier(random_state=config.RANDOM_STATE)
     
     elif name == 'xgboost':
-        return XGBClassifier(random_state=config.RANDOM_STATE,n_estimators=100,max_depth=6,learning_rate=0.3,eval_metric="mlogloss",tree_method='hist')
+        return XGBClassifier(random_state=config.RANDOM_STATE,n_estimators=100,max_depth=10,learning_rate=0.3,eval_metric="mlogloss",tree_method='hist',objective='multi:softprob')
+
+    elif name == 'catboost':
+        return CatBoostClassifier(random_seed=config.RANDOM_STATE,iterations=300,depth=8,learning_rate=0.1)

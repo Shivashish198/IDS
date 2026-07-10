@@ -12,3 +12,5 @@ data/cleaned/
 
 *.pkl
 *.joblib
+
+catboost_info/
